@@ -5,8 +5,8 @@
 (function () {
   "use strict";
 
-  // ⇩⇩ Remplacer par l'identifiant du Pixel (Gestionnaire d'événements Meta) ⇩⇩
-  var PIXEL_ID = "REMPLACER_PAR_ID_PIXEL";
+  // Identifiant du Pixel Meta (jeu de données « La Becassiere site », portefeuille PROVOST)
+  var PIXEL_ID = "2118542638766451";
 
   var KEY = "lb_consent_v1";
   var MAX_AGE = 1000 * 60 * 60 * 24 * 395; // ~13 mois
@@ -57,7 +57,8 @@
     var a = e.target.closest && e.target.closest("a");
     if (!a) return;
     var h = a.getAttribute("href") || "";
-    if (/reserver\.html/.test(h)) fbq("trackCustom", "ClicReserver");
+    if (/airbnb\.[a-z.]+\/rooms\//.test(h)) fbq("trackCustom", "ClicAirbnb");
+    else if (/instagram\.com\//.test(h)) fbq("trackCustom", "ClicInstagram");
     else if (/^mailto:|^tel:/.test(h)) fbq("track", "Contact");
   }, true);
 
