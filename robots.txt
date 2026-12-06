@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /sejour.html
+Disallow: /reserver.html
+Disallow: /files%20la%20becassiere/
+Disallow: /files la becassiere.zip
+
+Sitemap: https://labecassiere.com/sitemap.xml
