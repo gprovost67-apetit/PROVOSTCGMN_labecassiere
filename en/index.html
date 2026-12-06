@@ -452,6 +452,81 @@ background:var(--bone);padding:18px 28px;gap:14px;box-shadow:var(--shadow)}
 .mobile-book{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:50;justify-content:center;align-items:center;padding:15px 18px;border-radius:999px;background:var(--brass);color:#fff;font-weight:700;font-size:.95rem;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.28)}
 body{padding-bottom:80px}
 }
+/* ===== Refonte graphique déc. 2026 ===== */
+:root{--brass-dark:#8c6a2f;--fs-h3:1.2rem}
+/* Contrastes : texte encre sur laiton, laiton foncé sur fond clair */
+.btn{color:var(--ink)}
+.btn:hover{background:var(--brass-soft);border-color:var(--brass-soft);color:var(--ink)}
+.btn.dark,.btn.dark:hover{color:#fff}
+.btn.outline{background:transparent;color:var(--green-deep);border-color:var(--green-deep)}
+.btn.outline:hover{background:var(--green-deep);border-color:var(--green-deep);color:var(--bone)}
+.lang button.active,header.scrolled .lang button.active{color:var(--ink)}
+.mobile-book{color:var(--ink)}
+.eyebrow{color:var(--brass-dark)}
+.eyebrow::before{background:var(--brass-dark)}
+.floor .tag{color:var(--brass-dark)}
+.avis-rating{color:var(--brass-dark);text-align:center}
+.avis-source a{color:var(--brass-dark)}
+/* Échelle typographique */
+.floor h3,.amen h3{font-size:var(--fs-h3)}
+.floor li{font-size:.98rem}
+.avis-card .name{font-size:1.15rem}
+.avis-card p{font-size:.98rem}
+.book-card p{font-size:1rem}
+.poi .desc{font-size:.88rem}
+.season-row{font-size:.92rem}
+/* Photos encadrées : l'image remplit son cadre (supprime les bandes ivoire) */
+.figure picture,.room-photos picture{display:block;width:100%;height:100%}
+/* Hero : lisibilité */
+.hero .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(16,22,17,.62) 0%,rgba(16,22,17,.28) 45%,rgba(16,22,17,0) 72%)}
+.chip{background:rgba(16,22,17,.38);border-color:rgba(243,239,230,.38);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+/* Mosaïques jardin & piscine : 1 grande + 1 large + 2 petites */
+.pool-gallery>div:first-child{grid-row:span 2}
+.pool-gallery>div:nth-child(2){grid-column:span 2}
+/* Bandeau avis */
+.avis-strip{background:var(--card);padding:44px 0 48px;border-bottom:1px solid var(--line)}
+.avis-strip .wrap{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.avis-strip .avis-rating{margin:0}
+.avis-quote{font-family:var(--serif);font-style:italic;font-size:clamp(1.15rem,2.2vw,1.4rem);line-height:1.4;color:var(--green-deep);max-width:46ch}
+.avis-quote cite{font-family:var(--sans);font-style:normal;font-size:.88rem;color:var(--green-soft);margin-left:.4em;white-space:nowrap}
+.avis-link{font-size:.9rem;font-weight:700;color:var(--brass-dark);text-decoration:underline;text-underline-offset:4px}
+/* Section avis : 3 colonnes, textes repliés */
+#avis .avis-grid{grid-template-columns:repeat(3,1fr)}
+.avis-source{margin-left:auto;margin-right:auto}
+#avis .avis-card p{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+#avis .avis-card p.open{display:block;-webkit-line-clamp:unset}
+.avis-grid.collapsed .avis-card:nth-child(n+7){display:none}
+.avis-more{align-self:flex-start;background:none;border:none;padding:0;cursor:pointer;font-family:var(--sans);font-size:.86rem;font-weight:700;color:var(--brass-dark);text-decoration:underline;text-underline-offset:3px}
+/* Équipements */
+.amen{flex-direction:column;gap:16px;padding:28px 26px}
+.amen .ic{width:54px;height:54px;background:transparent;border:1px solid rgba(176,138,70,.45)}
+.amen .ic svg{width:26px;height:26px;stroke:var(--brass-dark);stroke-width:1.5}
+.amen p{font-size:.95rem;line-height:1.55}
+/* Ornement bécasse */
+.divider{background:var(--card);padding:36px 0 0}
+.divider.on-bone{background:var(--bone)}
+.divider + section{padding-top:clamp(40px,5vw,64px)}
+/* Carte : tons accordés à la palette */
+.map iframe{filter:grayscale(.6) sepia(.22) contrast(.95)}
+/* Réservation : deux portes de même poids */
+.book-grid{grid-template-columns:1fr 1fr;align-items:stretch;gap:28px}
+.book-card{display:flex;flex-direction:column}
+.book-card-light{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.book-card-light h3{color:var(--green-deep)}
+.book-card-light p{color:var(--green-soft)}
+.book-card-light .season{border-top-color:var(--line)}
+.book-card-light .season-row{color:var(--green-soft)}
+.book-card-light .season-row .s{color:var(--green-deep);font-weight:600}
+.insta-link{margin-top:auto;padding-top:22px;font-size:.92rem;font-weight:600;color:var(--brass-dark);text-decoration:underline;text-underline-offset:3px}
+.book .cancel-policy{margin-top:28px;max-width:none}
+.book .cancel-policy p{max-width:none;display:inline}
+@media(max-width:880px){
+.pool-gallery{grid-template-rows:none;grid-auto-rows:180px}
+.pool-gallery>div:first-child{grid-row:auto;grid-column:span 2}
+#avis .avis-grid,.book-grid{grid-template-columns:1fr}
+.hero .photo::after{background:linear-gradient(180deg,rgba(16,22,17,0) 30%,rgba(16,22,17,.45) 100%)}
+}
+@media(min-width:881px) and (max-width:1060px){#avis .avis-grid{grid-template-columns:repeat(2,1fr)}}
 </style>
 <script src="/consent.js" defer></script>
 </head>
@@ -541,26 +616,11 @@ body{padding-bottom:80px}
 </section>
 
 <!-- ============ AVIS (extrait) ============ -->
-<section class="avis avis-top" aria-label="Avis">
+<section class="avis-strip" aria-label="Avis">
 <div class="wrap">
-<p class="avis-rating" style="text-align:center" data-i18n="avis_rating">★ 4.9 / 5 — 10 verified reviews</p>
-<div class="avis-grid">
-<div class="avis-card">
-<div class="stars">★★★★★</div>
-<div class="name">Myriam</div>
-<p data-i18n="avis7">We fell in love with this superb country house! From the moment we arrived we were won over by the charm of the half-timbering, the authentic décor and the elegant, warm atmosphere. Everything is designed for guests' comfort. The heated pool is a real bonus, and the remarkably well-equipped kitchen makes cooking a pleasure. The peace of the countryside, just minutes from Honfleur, makes the stay truly restorative. A rare find that we warmly recommend to anyone who loves Normandy and beautiful houses with character.</p>
-</div>
-<div class="avis-card">
-<div class="stars">★★★★★</div>
-<div class="name">Gaelle</div>
-<p data-i18n="avis8">We felt at home from the moment we arrived at La Bécassière. The house is beautiful, warm and full of charm. Between days by the pool, meals in the garden and outings to Honfleur and the Côte Fleurie, we had everything for an unforgettable stay. We will gladly come back!</p>
-</div>
-<div class="avis-card">
-<div class="stars">★★★★★</div>
-<div class="name">Marion</div>
-<p data-i18n="avis9">A true haven of peace! This magnificent Norman house, decorated with great taste, sits in a quiet, natural setting just a stone's throw from Honfleur. The large garden is superb and the heated pool is simply exceptional. We made the most of this place, perfect for rest, relaxation and family time together. A place we warmly recommend!</p>
-</div>
-</div>
+<p class="avis-rating" data-i18n="avis_rating">★ 4.9 / 5 — 10 verified reviews</p>
+<blockquote class="avis-quote"><q data-i18n="avis3">Beautiful and charming house. Incredible garden and pool. The best place for a calm and inspiring weekend.</q> <cite>— Julien</cite></blockquote>
+<a href="#avis" class="avis-link" data-i18n="avis_all">Read all 10 reviews</a>
 </div>
 </section>
 
@@ -586,8 +646,6 @@ body{padding-bottom:80px}
 <div class="wrap">
 <div class="pool-gallery reveal">
 <div><picture><source srcset="/images/piscine-2.webp" type="image/webp"><img src="/images/piscine-2.jpg" alt="Piscine chauffee, vue sur la maison" loading="lazy"></picture></div>
-<div><picture><source srcset="/images/piscine-3.webp" type="image/webp"><img src="/images/piscine-3.jpg" alt="Piscine chauffee et terrasse" loading="lazy"></picture></div>
-<div><picture><source srcset="/images/piscine-4.webp" type="image/webp"><img src="/images/piscine-4.jpg" alt="Piscine chauffee, vue depuis le jardin" loading="lazy"></picture></div>
 <div><picture><source srcset="/images/piscine-5.webp" type="image/webp"><img src="/images/piscine-5.jpg" alt="Piscine chauffee, vue d'ensemble" loading="lazy"></picture></div>
 <div><picture><source srcset="/images/piscine-6.webp" type="image/webp"><img src="/images/piscine-6.jpg" alt="Piscine chauffee, vue avec transats" loading="lazy"></picture></div>
 <div><picture><source srcset="/images/piscine-7.webp" type="image/webp"><img src="/images/piscine-7.jpg" alt="Piscine chauffee, autre angle" loading="lazy"></picture></div>
@@ -610,7 +668,7 @@ body{padding-bottom:80px}
 <div class="g"><picture><source srcset="/images/salle-de-jeux.webp" type="image/webp"><img src="/images/salle-de-jeux.jpg" alt="Salle de jeux et television" loading="lazy"></picture></div>
 <div class="g"><picture><source srcset="/images/cuisine-kitchen.webp" type="image/webp"><img src="/images/cuisine-kitchen.jpg" alt="Cuisine equipee avec lave-vaisselle" loading="lazy"></picture></div>
 <div class="g"><picture><source srcset="/images/bathroom-salle-bain.webp" type="image/webp"><img src="/images/bathroom-salle-bain.jpg" alt="Salle de bain spacieuse" loading="lazy"></picture></div>
-<div class="g"><picture><source srcset="/images/porte-ancienne.webp" type="image/webp"><img src="/images/porte-ancienne.jpg" alt="Porte ancienne en bois, detail architectural" loading="lazy"></picture></div>
+<div class="g more"><picture><source srcset="/images/porte-ancienne.webp" type="image/webp"><img src="/images/porte-ancienne.jpg" alt="Porte ancienne en bois, detail architectural" loading="lazy"></picture></div>
 <div class="g wide"><picture><source srcset="/images/salon-escalier.webp" type="image/webp"><img src="/images/salon-escalier.jpg" alt="Salon principal avec escalier en bois" loading="lazy"></picture></div>
 <div class="g more"><picture><source srcset="/images/salle-a-manger-2.webp" type="image/webp"><img src="/images/salle-a-manger-2.jpg" alt="Salle a manger, vue depuis l'entree" loading="lazy"></picture></div>
 <div class="g more"><picture><source srcset="/images/salle-a-manger-3.webp" type="image/webp"><img src="/images/salle-a-manger-3.jpg" alt="Salle a manger dressee" loading="lazy"></picture></div>
@@ -638,7 +696,7 @@ body{padding-bottom:80px}
 </div>
 <div class="figure-stack reveal">
 <div class="figure">
-<picture><source srcset="/images/hiver-cheminee.webp" type="image/webp"><img src="/images/hiver-cheminee.jpg" alt="Feu de bois dans la cheminee, bougies et aperitif sur la table basse" loading="lazy"></picture>
+<picture><source srcset="/images/hiver-poele-fenetre.webp" type="image/webp"><img src="/images/hiver-poele-fenetre.jpg" alt="Le poele a bois allume, vu a travers une porte vitree" loading="lazy"></picture>
 </div>
 </div>
 </div>
@@ -647,13 +705,12 @@ body{padding-bottom:80px}
 <div class="tall"><picture><source srcset="/images/hiver-coin-lampe.webp" type="image/webp"><img src="/images/hiver-coin-lampe.jpg" alt="Coin salon sous les colombages, lampe allumee et tableaux anciens" loading="lazy"></picture></div>
 <div><picture><source srcset="/images/hiver-table-diner.webp" type="image/webp"><img src="/images/hiver-table-diner.jpg" alt="Table de diner aux chandelles, pichet vert et dahlias" loading="lazy"></picture></div>
 <div><picture><source srcset="/images/hiver-vin-feu.webp" type="image/webp"><img src="/images/hiver-vin-feu.jpg" alt="Bouteille au frais devant le feu de bois" loading="lazy"></picture></div>
-<div class="tall"><picture><source srcset="/images/hiver-poele-fenetre.webp" type="image/webp"><img src="/images/hiver-poele-fenetre.jpg" alt="Le poele a bois vu a travers une porte vitree" loading="lazy"></picture></div>
+<div class="tall"><picture><source srcset="/images/hiver-bougies.webp" type="image/webp"><img src="/images/hiver-bougies.jpg" alt="Bougies et objets chines sur une console en bois" loading="lazy"></picture></div>
+<div class="tall"><picture><source srcset="/images/hiver-escalier.webp" type="image/webp"><img src="/images/hiver-escalier.jpg" alt="Escalier en chene et balustres anciens a la lumiere du soir" loading="lazy"></picture></div>
 <div><picture><source srcset="/images/hiver-lampe.webp" type="image/webp"><img src="/images/hiver-lampe.jpg" alt="Lampe ancienne et fruits de faience sur un mur de pierre" loading="lazy"></picture></div>
-<div><picture><source srcset="/images/hiver-escalier.webp" type="image/webp"><img src="/images/hiver-escalier.jpg" alt="Escalier en chene et balustres anciens a la lumiere du soir" loading="lazy"></picture></div>
+<div><picture><source srcset="/images/hiver-escalier-ombres.webp" type="image/webp"><img src="/images/hiver-escalier-ombres.jpg" alt="Ombres des balustres sur les marches en chene" loading="lazy"></picture></div>
 <div><picture><source srcset="/images/hiver-carpaccio.webp" type="image/webp"><img src="/images/hiver-carpaccio.jpg" alt="Carpaccio de Saint-Jacques servi dans une assiette ancienne" loading="lazy"></picture></div>
 <div><picture><source srcset="/images/hiver-phare-honfleur.webp" type="image/webp"><img src="/images/hiver-phare-honfleur.jpg" alt="Petit phare en pierre devant une gravure du port de Honfleur" loading="lazy"></picture></div>
-<div><picture><source srcset="/images/hiver-bougies.webp" type="image/webp"><img src="/images/hiver-bougies.jpg" alt="Bougies et objets chines sur une console en bois" loading="lazy"></picture></div>
-<div><picture><source srcset="/images/hiver-escalier-ombres.webp" type="image/webp"><img src="/images/hiver-escalier-ombres.jpg" alt="Ombres des balustres sur les marches en chene" loading="lazy"></picture></div>
 </div>
 </div>
 </section>
@@ -733,7 +790,7 @@ body{padding-bottom:80px}
 <h2 class="section-title" data-i18n="avis_title">What our guests say</h2>
 <p class="avis-rating" data-i18n="avis_rating">★ 4.9 / 5 — 10 verified reviews</p>
 </div>
-<div class="avis-grid reveal">
+<div class="avis-grid reveal collapsed" id="avis-grid">
 <div class="avis-card">
 <div class="stars">★★★★★</div>
 <div class="name">Myriam</div>
@@ -785,6 +842,7 @@ body{padding-bottom:80px}
 <p data-i18n="avis6">Truly unique property. Beautiful pool. Be prepared for a journey back in time, with everything that entails. We really enjoyed our day there.</p>
 </div>
 </div>
+<div class="gal-more-wrap"><button type="button" class="btn dark" id="avis-show" data-i18n="avis_show">See all 10 reviews</button></div>
 <p class="avis-source" data-i18n="avis_source">Verified Airbnb reviews — <a href="https://www.airbnb.fr/rooms/1684061748629324769" target="_blank" rel="noopener">see all reviews ↗</a></p>
 </div>
 </section>
@@ -816,6 +874,8 @@ src="https://www.openstreetmap.org/export/embed.html?bbox=0.18%2C49.36%2C0.34%2C
 </div>
 </section>
 
+<div class="divider on-bone"><span class="rule"></span><svg viewBox="0 0 100 60"><path d="M18 40 C24 26 42 22 58 26 C68 29 76 35 82 31"/><path d="M82 31 L98 26"/><path d="M30 39 L26 52 M46 36 L42 52"/></svg><span class="rule"></span></div>
+
 <!-- ============ RÉSERVER ============ -->
 <section class="book" id="reserver">
 <div class="wrap">
@@ -841,15 +901,21 @@ src="https://www.openstreetmap.org/export/embed.html?bbox=0.18%2C49.36%2C0.34%2C
 <div class="season-row" style="opacity:.7;font-size:.78rem;margin-top:6px"><span data-i18n="se_note">Discounts automatically applied to the total stay amount.</span></div>
 </div>
 </div>
-<div class="contact-form reveal" id="contact-anchor">
-<h3 data-i18n="cf_t">A question before you book?</h3>
-<p data-i18n="cf_p">Write to us, or follow the house through the seasons on Instagram: the pool in summer, the log fire in winter.</p>
-<a href="https://www.instagram.com/labecassiere_normandie/" target="_blank" rel="noopener" class="btn dark" style="width:100%;justify-content:center;padding:18px;font-size:1rem" data-i18n="cf_cta">Follow La Bécassière on Instagram</a>
-<div class="cancel-policy">
+<div class="book-card book-card-light reveal" id="contact-anchor">
+<h3 data-i18n="direct_t">Book direct</h3>
+<p data-i18n="direct_p">Email or call us with your dates: we’ll get back to you quickly with availability and the price for your stay.</p>
+<a class="btn" href="mailto:provostcgmn@gmail.com?subject=Stay%20enquiry%20%E2%80%93%20La%20B%C3%A9cassi%C3%A8re" data-i18n="direct_mail">Email us</a>
+<a class="btn outline" href="tel:+33610059557" data-i18n="direct_tel">Call · +33 6 10 05 95 57</a>
+<div class="season">
+<div class="season-row"><span data-i18n="direct_mail_l">Email</span><a class="s" href="mailto:provostcgmn@gmail.com">provostcgmn@gmail.com</a></div>
+<div class="season-row"><span data-i18n="direct_tel_l">Phone</span><a class="s" href="tel:+33610059557">+33 6 10 05 95 57</a></div>
+</div>
+<a class="insta-link" href="https://www.instagram.com/labecassiere_normandie/" target="_blank" rel="noopener" data-i18n="insta_link">Follow the house through the seasons on Instagram ↗</a>
+</div>
+</div>
+<div class="cancel-policy reveal">
 <strong data-i18n="cancel_title">Cancellation: </strong>
 <p data-i18n="cancel_text">Full refund up to 30 days before arrival. 50% refund between 30 and 14 days before arrival. No refund within 14 days of arrival.</p>
-</div>
-</div>
 </div>
 </div>
 </section>
@@ -897,6 +963,7 @@ src="https://www.openstreetmap.org/export/embed.html?bbox=0.18%2C49.36%2C0.34%2C
 /* ====== i18n ====== */
 const I18N={
 fr:{
+avis_all:"Lire les 10 avis",avis_more:"Lire la suite",avis_show:"Voir les 10 avis",direct_t:"Réserver en direct",direct_p:"Écrivez-nous ou appelez-nous avec vos dates : nous vous répondons rapidement avec les disponibilités et le tarif de votre séjour.",direct_mail:"Nous écrire",direct_tel:"Appeler · +33 6 10 05 95 57",direct_mail_l:"E-mail",direct_tel_l:"Téléphone",insta_link:"Suivre la maison au fil des saisons sur Instagram ↗",
 gal_more:"Voir les 15 photos",
 mob_book:"Voir les dates · dès 495 € la nuit",
 hero_proof:"<a href=\"#avis\">★ 4,9 · 10 avis</a> · À partir de 495 € la nuit, soit environ 71 € par personne à 7",
@@ -961,6 +1028,7 @@ foot_legal:"SARL PROVOST CGMN · Location en meublé de tourisme · <a href=\"/m
 foot_rights:"© 2026 La Bécassière. Tous droits réservés."
 },
 en:{
+avis_all:"Read all 10 reviews",avis_more:"Read more",avis_show:"See all 10 reviews",direct_t:"Book direct",direct_p:"Email or call us with your dates: we’ll get back to you quickly with availability and the price for your stay.",direct_mail:"Email us",direct_tel:"Call · +33 6 10 05 95 57",direct_mail_l:"Email",direct_tel_l:"Phone",insta_link:"Follow the house through the seasons on Instagram ↗",
 gal_more:"See all 15 photos",
 mob_book:"See dates · from €495 a night",
 hero_proof:"<a href=\"#avis\">★ 4.9 · 10 reviews</a> · From €495 a night, about €71 per person for 7",
@@ -1025,6 +1093,7 @@ foot_legal:"SARL PROVOST CGMN · Furnished tourist rental · <a href=\"/mentions
 foot_rights:"© 2026 La Bécassière. All rights reserved."
 },
 de:{
+avis_all:"Alle 10 Bewertungen lesen",avis_more:"Weiterlesen",avis_show:"Alle 10 Bewertungen anzeigen",direct_t:"Direkt buchen",direct_p:"Schreiben Sie uns oder rufen Sie uns mit Ihren Wunschdaten an: Wir antworten Ihnen schnell mit Verfügbarkeit und Preis für Ihren Aufenthalt.",direct_mail:"E-Mail schreiben",direct_tel:"Anrufen · +33 6 10 05 95 57",direct_mail_l:"E-Mail",direct_tel_l:"Telefon",insta_link:"Das Haus durch die Jahreszeiten auf Instagram verfolgen ↗",
 gal_more:"Alle 15 Fotos ansehen",
 mob_book:"Termine ansehen · ab 495 € pro Nacht",
 hero_proof:"<a href=\"#avis\">★ 4,9 · 10 Bewertungen</a> · Ab 495 € pro Nacht, rund 71 € pro Person bei 7 Gästen",
@@ -1089,6 +1158,7 @@ foot_legal:"SARL PROVOST CGMN · Ferienunterkunft · <a href=\"/mentions-legales
 foot_rights:"© 2026 La Bécassière. Alle Rechte vorbehalten."
 },
 sv:{
+avis_all:"Läs alla 10 recensioner",avis_more:"Läs mer",avis_show:"Visa alla 10 recensioner",direct_t:"Boka direkt",direct_p:"Mejla eller ring oss med dina datum: vi återkommer snabbt med tillgänglighet och pris för din vistelse.",direct_mail:"Mejla oss",direct_tel:"Ring · +33 6 10 05 95 57",direct_mail_l:"E-post",direct_tel_l:"Telefon",insta_link:"Följ huset genom årstiderna på Instagram ↗",
 gal_more:"Visa alla 15 foton",
 mob_book:"Se datum · från 495 € per natt",
 hero_proof:"<a href=\"#avis\">★ 4,9 · 10 omdömen</a> · Från 495 € per natt, cirka 71 € per person för 7",
@@ -1176,6 +1246,17 @@ applyLang(currentLang);
 
 /* ====== Galerie : afficher toutes les photos ====== */
 (function(){var b=document.getElementById("gal-more"),g=document.getElementById("gal-grid");if(b&&g)b.addEventListener("click",function(){g.classList.remove("collapsed");b.parentNode.remove();});})();
+/* ====== Avis : textes repliés + afficher tous ====== */
+(function(){
+var L=I18N[currentLang]||I18N.fr;
+function clamp(){document.querySelectorAll('#avis .avis-card p:not(.open)').forEach(function(p){
+var c=p.parentNode;if(c.querySelector('.avis-more')||!p.offsetParent)return;
+if(p.scrollHeight>p.clientHeight+2){var b=document.createElement('button');b.type='button';b.className='avis-more';b.textContent=L.avis_more||'Lire la suite';
+b.addEventListener('click',function(){p.classList.add('open');b.remove();});c.appendChild(b);}});}
+clamp();window.addEventListener('load',clamp);
+var s=document.getElementById('avis-show'),g=document.getElementById('avis-grid');
+if(s&&g)s.addEventListener('click',function(){g.classList.remove('collapsed');s.parentNode.remove();clamp();});
+})();
 /* ====== Header scroll ====== */
 const hdr=document.getElementById("hdr");
 const onScroll=()=>hdr.classList.toggle("scrolled",window.scrollY>40);
