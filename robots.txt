@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.labecassiere.com/sitemap.xml
+Sitemap: https://labecassiere.com/sitemap.xml
