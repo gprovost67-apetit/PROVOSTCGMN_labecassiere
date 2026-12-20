@@ -75,7 +75,8 @@
     d.id = "lb-cc";
     d.setAttribute("role", "dialog");
     d.setAttribute("aria-live", "polite");
-    d.innerHTML = '<p></p><div class="b"><button class="no" type="button"></button><button class="ok" type="button"></button></div>';
+    d.setAttribute("aria-labelledby", "lb-cc-t");
+    d.innerHTML = '<p id="lb-cc-t"></p><div class="b"><button class="no" type="button"></button><button class="ok" type="button"></button></div>';
     d.querySelector("p").textContent = t.msg;
     d.querySelector(".no").textContent = t.no;
     d.querySelector(".ok").textContent = t.ok;

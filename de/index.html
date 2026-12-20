@@ -220,13 +220,13 @@ header.scrolled .menu a:hover{color:var(--brass)}
 .nav-right{display:flex;align-items:center;gap:16px}
 .lang{display:flex;gap:2px;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:3px;background:rgba(28,44,33,.25)}
 header.scrolled .lang{border-color:var(--line);background:transparent}
-.lang button{
+.lang a{display:inline-block;text-decoration:none;line-height:1.4;
 font-family:var(--sans);font-size:.7rem;font-weight:700;letter-spacing:.05em;cursor:pointer;
 background:none;border:none;color:var(--bone);padding:4px 8px;border-radius:999px;transition:.2s;
 }
-header.scrolled .lang button{color:var(--green-soft)}
-.lang button.active{background:var(--brass);color:#fff}
-header.scrolled .lang button.active{color:#fff}
+header.scrolled .lang a{color:var(--green-soft)}
+.lang a.active{background:var(--brass);color:#fff}
+header.scrolled .lang a.active{color:#fff}
 .btn{
 font-family:var(--sans);font-size:.82rem;font-weight:700;letter-spacing:.04em;cursor:pointer;
 display:inline-flex;align-items:center;gap:.5em;padding:12px 22px;border-radius:999px;
@@ -430,7 +430,7 @@ footer{background:var(--green-deep);color:rgba(243,239,230,.7);padding:54px 0 30
 .foot-col h4{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--brass-soft);margin-bottom:12px;font-family:var(--sans);font-weight:700}
 .foot-col p,.foot-col a{font-size:.86rem;line-height:1.9;display:block}
 .foot-col a:hover{color:var(--brass-soft)}
-.foot-bottom{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-top:22px;font-size:.78rem;color:rgba(243,239,230,.5)}
+.foot-bottom{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-top:22px;font-size:.78rem;color:rgba(243,239,230,.72)}
 .badge{display:inline-flex;align-items:center;gap:7px;font-size:.74rem;color:var(--brass-soft);border:1px solid rgba(176,138,70,.4);border-radius:999px;padding:5px 13px}
 
 /* ---------- REVEAL ---------- */
@@ -458,7 +458,7 @@ background:var(--bone);padding:18px 28px;gap:14px;box-shadow:var(--shadow)}
 .pool-stats{gap:22px}
 }
 
-@media(min-width:881px) and (max-width:1100px){.menu{gap:14px}.menu a{white-space:nowrap;font-size:.78rem}.nav-right{gap:10px}.lang button{padding-left:7px;padding-right:7px}.nav-right .btn{padding-left:16px;padding-right:16px}.nav{gap:14px}.brand .name{font-size:1.1rem}}
+@media(min-width:881px) and (max-width:1100px){.menu{gap:14px}.menu a{white-space:nowrap;font-size:.78rem}.nav-right{gap:10px}.lang a{padding-left:7px;padding-right:7px}.nav-right .btn{padding-left:16px;padding-right:16px}.nav{gap:14px}.brand .name{font-size:1.1rem}}
 /* ===== HIVER ===== */
 .winter{background:#16120e;color:var(--bone);position:relative;overflow:hidden}
 .winter::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 78% 30%,rgba(214,140,60,.16),transparent 70%);pointer-events:none}
@@ -504,7 +504,7 @@ body{padding-bottom:80px}
 .btn.dark,.btn.dark:hover{color:#fff}
 .btn.outline{background:transparent;color:var(--green-deep);border-color:var(--green-deep)}
 .btn.outline:hover{background:var(--green-deep);border-color:var(--green-deep);color:var(--bone)}
-.lang button.active,header.scrolled .lang button.active{color:var(--ink)}
+.lang a.active,header.scrolled .lang a.active{color:var(--ink)}
 .mobile-book{color:var(--ink)}
 .eyebrow{color:var(--brass-dark)}
 .eyebrow::before{background:var(--brass-dark)}
@@ -571,6 +571,18 @@ body{padding-bottom:80px}
 .hero .photo::after{background:linear-gradient(180deg,rgba(16,22,17,0) 30%,rgba(16,22,17,.45) 100%)}
 }
 @media(min-width:881px) and (max-width:1060px){#avis .avis-grid{grid-template-columns:repeat(2,1fr)}}
+/* ===== Phase 3 (déc. 2026) : confort mobile ===== */
+@media(max-width:560px){
+.gallery-grid{grid-template-columns:1fr 1fr;grid-auto-rows:150px;gap:8px}
+.gallery-grid .g.tall{grid-row:span 2}
+.gallery-grid .g.wide{grid-column:span 2}
+.amen{flex-direction:row;align-items:flex-start;gap:14px;padding:18px 18px}
+.amen .ic{width:42px;height:42px;flex:none}
+.amen .ic svg{width:21px;height:21px}
+#avis .avis-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:4px 2px 12px;margin-left:-4px;margin-right:-4px;-webkit-overflow-scrolling:touch}
+#avis .avis-grid .avis-card,#avis .avis-grid.collapsed .avis-card:nth-child(n+7){display:flex;flex:0 0 86%;scroll-snap-align:start}
+#avis .gal-more-wrap{display:none}
+}
 </style>
 <script src="/consent.js" defer></script>
 </head>
@@ -599,12 +611,12 @@ body{padding-bottom:80px}
 <li><a href="#region" data-i18n="nav_region">Die Region</a></li>
 </ul>
 <div class="nav-right">
-<div class="lang" id="lang" role="group" aria-label="Langue">
-<button data-lang="fr">FR</button>
-<button data-lang="en">EN</button>
-<button data-lang="de" class="active">DE</button>
-<button data-lang="sv">SV</button>
-</div>
+<nav class="lang" id="lang" aria-label="Langue">
+<a href="/" hreflang="fr" lang="fr" data-lang="fr" title="Français">FR</a>
+<a href="/en/" hreflang="en" lang="en" data-lang="en" title="English">EN</a>
+<a href="/de/" hreflang="de" lang="de" data-lang="de" title="Deutsch" class="active" aria-current="page">DE</a>
+<a href="/sv/" hreflang="sv" lang="sv" data-lang="sv" title="Svenska">SV</a>
+</nav>
 <a href="#reserver" class="btn" data-i18n="nav_book">Buchen</a>
 <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
 </div>
@@ -1274,7 +1286,7 @@ document.querySelectorAll("[data-i18n]").forEach(el=>{
 const k=el.getAttribute("data-i18n");
 if(dict[k]!==undefined) el.innerHTML=dict[k];
 });
-document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("active",b.dataset.lang===lang));
+document.querySelectorAll(".lang a").forEach(b=>b.classList.toggle("active",b.dataset.lang===lang));
 }
 const LANG_PATH={fr:"/",en:"/en/",de:"/de/",sv:"/sv/"};
 let currentLang=document.documentElement.lang||"fr";
@@ -1282,8 +1294,8 @@ if(!I18N[currentLang]) currentLang="fr";
 /* anciens liens ?lang=xx : redirection vers la page de la langue */
 (function(){const q=new URLSearchParams(window.location.search).get("lang");
 if(q&&LANG_PATH[q]&&q!==currentLang){window.location.replace(LANG_PATH[q]+window.location.hash);}})();
-document.querySelectorAll(".lang button").forEach(b=>{
-b.addEventListener("click",()=>{const l=b.dataset.lang;if(l!==currentLang&&LANG_PATH[l]){window.location.href=LANG_PATH[l]+window.location.hash;}});
+document.querySelectorAll(".lang a").forEach(b=>{
+b.addEventListener("click",e=>{const l=b.dataset.lang;if(l===currentLang){e.preventDefault();return;}if(LANG_PATH[l]&&window.location.hash){e.preventDefault();window.location.href=LANG_PATH[l]+window.location.hash;}});
 });
 applyLang(currentLang);
 
