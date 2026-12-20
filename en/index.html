@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Holiday home with heated pool near Honfleur · La Bécassière</title>
-<meta name="description" content="180 m² Norman house in Genneville with a private heated pool, 3 bedrooms, sleeps 7, 10 minutes from Honfleur. Book direct or on Airbnb.">
-<meta property="og:title" content="Holiday home with heated pool near Honfleur · La Bécassière">
-<meta property="og:description" content="180 m² Norman house in Genneville with a private heated pool, 3 bedrooms, sleeps 7, 10 minutes from Honfleur. Book direct or on Airbnb.">
+<title>Normandy gîte with heated pool near Honfleur · La Bécassière</title>
+<meta name="description" content="Self-catering Normandy gîte near Honfleur: private heated pool, large garden, 3 bedrooms, sleeps 7, 1 hour from the Caen ferry port. Book direct or on Airbnb.">
+<meta property="og:title" content="Normandy gîte with heated pool near Honfleur · La Bécassière">
+<meta property="og:description" content="Self-catering Normandy gîte near Honfleur: private heated pool, large garden, 3 bedrooms, sleeps 7, 1 hour from the Caen ferry port. Book direct or on Airbnb.">
 <meta property="og:image" content="https://labecassiere.com/images/piscine.jpg">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://labecassiere.com/en/">
@@ -583,6 +583,17 @@ body{padding-bottom:80px}
 #avis .avis-grid .avis-card,#avis .avis-grid.collapsed .avis-card:nth-child(n+7){display:flex;flex:0 0 86%;scroll-snap-align:start}
 #avis .gal-more-wrap{display:none}
 }
+/* ===== Section « comment venir » (pages EN / SV) ===== */
+.getting-here{background:var(--bone-2)}
+.gh-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:30px}
+.gh-card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.gh-card .gh-time{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--brass-dark);background:rgba(176,138,70,.12);padding:5px 10px;border-radius:999px;align-self:flex-start}
+.gh-card h3{font-size:1.12rem;color:var(--green-deep)}
+.gh-card p{font-size:.93rem;color:var(--green-soft);line-height:1.55}
+.getting-here .lead{font-size:1.06rem;color:var(--green-soft)}
+.getting-here .btn{margin-top:26px}
+@media(max-width:1000px){.gh-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.gh-grid{grid-template-columns:1fr}}
 </style>
 <script src="/consent.js" defer></script>
 </head>
@@ -627,7 +638,7 @@ body{padding-bottom:80px}
 <section class="hero" id="hero">
 <div class="photo"></div>
 <div class="wrap hero-inner">
-<h1><span class="eyebrow h1-kicker" data-i18n="hero_eyebrow">Normandy house with a heated pool near Honfleur</span>La Bécassière</h1>
+<h1><span class="eyebrow h1-kicker" data-i18n="hero_eyebrow">Normandy gîte with a heated pool near Honfleur</span>La Bécassière</h1>
 <p class="lede" data-i18n="hero_lede">A family home passed down over two generations, heated pool included — Honfleur 10 minutes away.</p>
 <div class="chips">
 <span class="chip"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg><span data-i18n="chip_size">180 m²</span></span>
@@ -917,7 +928,7 @@ body{padding-bottom:80px}
 <li><span><span class="name">Deauville · Trouville</span><span class="desc" data-i18n="poi2_d">Beaches, boardwalks & casinos</span></span><span class="dist">25 min</span></li>
 <li><span><span class="name" data-i18n="poi3_n">Shops & market</span><span class="desc" data-i18n="poi3_d">Nearest village shops</span></span><span class="dist">5 min</span></li>
 <li><span><span class="name">Pont de Normandie</span><span class="desc" data-i18n="poi4_d">Views over the Seine & Le Havre</span></span><span class="dist">12 min</span></li>
-<li><span><span class="name" data-i18n="poi5_n">Étretat & Alabaster Coast</span><span class="desc" data-i18n="poi5_d">Spectacular cliffs</span></span><span class="dist">2 h</span></li>
+<li><span><span class="name" data-i18n="poi5_n">Étretat & Alabaster Coast</span><span class="desc" data-i18n="poi5_d">Spectacular cliffs</span></span><span class="dist">1 h</span></li>
 </ul>
 <a href="/decouvrir-honfleur.html" class="btn ghost" style="margin-top:22px;border-color:rgba(255,255,255,.5)" data-i18n="reg_more">Discover the region in detail</a>
 </div>
@@ -926,6 +937,24 @@ body{padding-bottom:80px}
 src="https://www.openstreetmap.org/export/embed.html?bbox=0.18%2C49.33%2C0.36%2C49.45&layer=mapnik&marker=49.3635%2C0.2897"></iframe>
 </div>
 </div>
+</div>
+</section>
+
+<!-- ============ GETTING HERE (UK) ============ -->
+<section class="getting-here" id="getting-here">
+<div class="wrap">
+<div class="reveal">
+<span class="eyebrow">From the UK</span>
+<h2 class="section-title">Getting to La Bécassière from the UK</h2>
+<p class="lead">Bring your own car and pack the boot: the house is about an hour's drive from the Caen (Ouistreham) ferry port, with motorway almost all the way. Here are the easiest routes.</p>
+</div>
+<div class="gh-grid reveal">
+<div class="gh-card"><span class="gh-time">≈ 1 h drive</span><h3>Portsmouth → Caen (Ouistreham)</h3><p>Brittany Ferries, up to 3 sailings a day all year: about 6 hours by day or an overnight crossing with a cabin. The closest port to the house.</p></div>
+<div class="gh-card"><span class="gh-time">≈ 1 h 45 drive</span><h3>Newhaven → Dieppe</h3><p>DFDS, a crossing of about 4 hours. Handy from London and the South East, then down the coast via the Pont de Normandie.</p></div>
+<div class="gh-card"><span class="gh-time">≈ 3 h 30 drive</span><h3>Dover → Calais or Le Shuttle</h3><p>The shortest sea crossing (about 1 h 30) or the Channel Tunnel (35 minutes), then motorway via Rouen to Honfleur.</p></div>
+<div class="gh-card"><span class="gh-time">≈ 2 h 30 drive</span><h3>Eurostar or fly to Paris</h3><p>Hire a car in Paris, or take the train from Paris Saint-Lazare to Deauville or Lisieux (about 2 hours), then 30 minutes by car.</p></div>
+</div>
+<a href="/en/normandy-holiday-from-the-uk.html" class="btn dark">Full guide: ferries, driving tips &amp; days out</a>
 </div>
 </section>
 
@@ -994,6 +1023,11 @@ src="https://www.openstreetmap.org/export/embed.html?bbox=0.18%2C49.33%2C0.36%2C
 <a href="#chambres" data-i18n="nav_rooms">Bedrooms</a>
 <a href="#region" data-i18n="nav_region">The region</a>
 <a href="#reserver" data-i18n="nav_book">Book</a>
+</div>
+<div class="foot-col">
+<h4>Guides</h4>
+<a href="/en/normandy-holiday-from-the-uk.html">Normandy from the UK</a>
+<a href="/decouvrir-honfleur.html">Around Honfleur (FR)</a>
 </div>
 <div class="foot-col">
 <h4 data-i18n="foot_contact">Contact</h4>
@@ -1089,7 +1123,7 @@ mob_book:"See dates · from €495 a night",
 hero_proof:"<a href=\"#avis\">★ 4.9 · 10 reviews</a> · From €495 a night, about €71 per person for 7",
 nav_house:"The house",nav_pool:"The pool",nav_gallery:"Gallery",nav_rooms:"Bedrooms",nav_avis:"Reviews",nav_region:"The region",nav_book:"Book",
 ph_hero:"Cover photo — the heated pool",ph_facade:"Photo — façade & garden",ph_pool:"Photo — the pool",
-hero_eyebrow:"Normandy house with a heated pool near Honfleur",
+hero_eyebrow:"Normandy gîte with a heated pool near Honfleur",
 hero_lede:"A family home passed down over two generations, heated pool included — Honfleur 10 minutes away.",
 chip_size:"180 m²",chip_guests:"Up to 7 guests",chip_pool:"Heated pool",chip_garden:"Large wooded garden",
 hero_cta:"See dates on Airbnb",hero_cta2:"Discover the house",scroll:"Scroll",
@@ -1219,7 +1253,7 @@ mob_book:"Se datum · från 495 € per natt",
 hero_proof:"<a href=\"#avis\">★ 4,9 · 10 omdömen</a> · Från 495 € per natt, cirka 71 € per person för 7",
 nav_house:"Huset",nav_pool:"Poolen",nav_gallery:"Galleri",nav_rooms:"Sovrum",nav_avis:"Recensioner",nav_region:"Regionen",nav_book:"Boka",
 ph_hero:"Omslagsbild — den uppvärmda poolen",ph_facade:"Foto — fasad & trädgård",ph_pool:"Foto — poolen",
-hero_eyebrow:"Semesterhus med uppvärmd pool nära Honfleur",
+hero_eyebrow:"Semesterhus i Normandie med uppvärmd pool",
 hero_lede:"Ett familjehus som gått i arv i två generationer, med uppvärmd pool — Honfleur 10 minuter bort.",
 chip_size:"180 m²",chip_guests:"Upp till 7 gäster",chip_pool:"Uppvärmd pool",chip_garden:"Stor trädgård",
 hero_cta:"Se lediga datum på Airbnb",hero_cta2:"Upptäck huset",scroll:"Scrolla",

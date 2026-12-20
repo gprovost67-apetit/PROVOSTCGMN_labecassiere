@@ -6,7 +6,7 @@
   <xhtml:link rel="alternate" hreflang="de" href="https://labecassiere.com/de/"/>
   <xhtml:link rel="alternate" hreflang="sv" href="https://labecassiere.com/sv/"/>
 </url>
-<url><loc>https://labecassiere.com/en/</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority>
+<url><loc>https://labecassiere.com/en/</loc><lastmod>2026-12-20</lastmod><priority>0.8</priority>
   <xhtml:link rel="alternate" hreflang="fr" href="https://labecassiere.com/"/>
   <xhtml:link rel="alternate" hreflang="en" href="https://labecassiere.com/en/"/>
   <xhtml:link rel="alternate" hreflang="de" href="https://labecassiere.com/de/"/>
@@ -18,7 +18,7 @@
   <xhtml:link rel="alternate" hreflang="de" href="https://labecassiere.com/de/"/>
   <xhtml:link rel="alternate" hreflang="sv" href="https://labecassiere.com/sv/"/>
 </url>
-<url><loc>https://labecassiere.com/sv/</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority>
+<url><loc>https://labecassiere.com/sv/</loc><lastmod>2026-12-20</lastmod><priority>0.8</priority>
   <xhtml:link rel="alternate" hreflang="fr" href="https://labecassiere.com/"/>
   <xhtml:link rel="alternate" hreflang="en" href="https://labecassiere.com/en/"/>
   <xhtml:link rel="alternate" hreflang="de" href="https://labecassiere.com/de/"/>
@@ -33,5 +33,9 @@
 <url><loc>https://labecassiere.com/week-end-famille-honfleur.html</loc><lastmod>2026-12-16</lastmod><priority>0.7</priority>
 </url>
 <url><loc>https://labecassiere.com/sejour-hiver-normandie.html</loc><lastmod>2026-12-16</lastmod><priority>0.7</priority>
+</url>
+<url><loc>https://labecassiere.com/en/normandy-holiday-from-the-uk.html</loc><lastmod>2026-12-20</lastmod><priority>0.7</priority>
+</url>
+<url><loc>https://labecassiere.com/sv/semester-i-normandie-fran-sverige.html</loc><lastmod>2026-12-20</lastmod><priority>0.7</priority>
 </url>
 </urlset>
