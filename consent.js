@@ -1,5 +1,7 @@
-/* La Bécassière — bandeau de consentement + Pixel Meta
+/* La Bécassière — bandeau de consentement + Pixel Meta + mesure d'audience PostHog
  * Le Pixel n'est chargé qu'après acceptation explicite (exigence CNIL).
+ * PostHog (hébergé en UE) mesure l'audience sans cookie tant que le visiteur n'a pas accepté ;
+ * avec son accord seulement, il dépose un cookie et enregistre la session (champs masqués).
  * Choix conservé 13 mois maximum, puis redemandé.
  */
 (function () {
@@ -8,14 +10,19 @@
   // Identifiant du Pixel Meta (jeu de données « La Becassiere site », portefeuille PROVOST)
   var PIXEL_ID = "2118542638766451";
 
+  // Projet PostHog « La Bécassière » (n° 413508, hébergement UE – Francfort)
+  var PH_KEY = "phc_qjX9hrtMEbareBEGq864UGteswWrGQCK693ZGatfcKKy";
+  var PH_HOST = "https://eu.i.posthog.com";
+  var PH_LIB = "https://cdn.jsdelivr.net/npm/posthog-js@1/+esm";
+
   var KEY = "lb_consent_v1";
   var MAX_AGE = 1000 * 60 * 60 * 24 * 395; // ~13 mois
 
   var TXT = {
-    fr: { msg: "Nous utilisons des cookies de mesure publicitaire (Meta) pour faire connaître La Bécassière. Vous pouvez les accepter ou les refuser.", ok: "Accepter", no: "Refuser", manage: "Gérer les cookies" },
-    en: { msg: "We use advertising measurement cookies (Meta) to promote La Bécassière. You can accept or decline them.", ok: "Accept", no: "Decline", manage: "Cookie settings" },
-    de: { msg: "Wir verwenden Werbe-Messcookies (Meta), um La Bécassière bekannt zu machen. Sie können sie akzeptieren oder ablehnen.", ok: "Akzeptieren", no: "Ablehnen", manage: "Cookie-Einstellungen" },
-    sv: { msg: "Vi använder cookies för annonsmätning (Meta) för att marknadsföra La Bécassière. Du kan godkänna eller avböja dem.", ok: "Godkänn", no: "Avböj", manage: "Cookie-inställningar" }
+    fr: { msg: "Nous mesurons l'audience du site pour l'améliorer et utilisons des cookies de mesure publicitaire (Meta) pour faire connaître La Bécassière. Vous pouvez les accepter ou les refuser.", ok: "Accepter", no: "Refuser", manage: "Gérer les cookies" },
+    en: { msg: "We measure site traffic to improve it and use advertising measurement cookies (Meta) to promote La Bécassière. You can accept or decline them.", ok: "Accept", no: "Decline", manage: "Cookie settings" },
+    de: { msg: "Wir messen die Nutzung der Website, um sie zu verbessern, und verwenden Werbe-Messcookies (Meta), um La Bécassière bekannt zu machen. Sie können sie akzeptieren oder ablehnen.", ok: "Akzeptieren", no: "Ablehnen", manage: "Cookie-Einstellungen" },
+    sv: { msg: "Vi mäter trafiken på webbplatsen för att förbättra den och använder cookies för annonsmätning (Meta) för att marknadsföra La Bécassière. Du kan godkänna eller avböja dem.", ok: "Godkänn", no: "Avböj", manage: "Cookie-inställningar" }
   };
 
   function lang() {
@@ -51,8 +58,37 @@
     if (/reserver\.html$/.test(location.pathname)) fbq("track", "InitiateCheckout");
   }
 
+  // PostHog : chargé sur toutes les pages, sans cookie tant que le visiteur n'a pas accepté
+  var ph = null;
+  function loadPostHog() {
+    import(PH_LIB).then(function (m) {
+      ph = m.default;
+      ph.init(PH_KEY, {
+        api_host: PH_HOST,
+        person_profiles: "identified_only",
+        cookieless_mode: "on_reject",        // sans accord : comptage anonyme, rien dans le navigateur
+        opt_out_capturing_by_default: true,  // les visiteurs qui n'ont pas répondu sont comptés quand même
+        capture_pageleave: true,
+        session_recording: { maskAllInputs: true }
+      });
+      ph.register({ langue: lang(), site: "labecassiere.com" });
+      var c = read();
+      if (c === true) ph.opt_in_capturing();
+      else if (c === false) ph.opt_out_capturing();
+    }).catch(function () {});
+  }
+
   // Clics vers la réservation, l'e-mail ou le téléphone
   document.addEventListener("click", function (e) {
+    var a0 = e.target.closest && e.target.closest("a");
+    if (a0 && ph) {
+      var h0 = a0.getAttribute("href") || "";
+      var info = { texte_du_lien: (a0.textContent || "").trim().slice(0, 80), page: location.pathname };
+      if (/airbnb\./.test(h0)) ph.capture("clic_airbnb", info);
+      else if (/instagram\.com\//.test(h0)) ph.capture("clic_instagram", info);
+      else if (/^mailto:/.test(h0)) { info.type = "email"; ph.capture("clic_contact", info); }
+      else if (/^tel:/.test(h0)) { info.type = "telephone"; ph.capture("clic_contact", info); }
+    }
     if (!loaded || !window.fbq) return;
     var a = e.target.closest && e.target.closest("a");
     if (!a) return;
@@ -80,12 +116,13 @@
     d.querySelector("p").textContent = t.msg;
     d.querySelector(".no").textContent = t.no;
     d.querySelector(".ok").textContent = t.ok;
-    d.querySelector(".no").onclick = function () { save(false); d.remove(); };
-    d.querySelector(".ok").onclick = function () { save(true); d.remove(); loadPixel(); };
+    d.querySelector(".no").onclick = function () { save(false); d.remove(); if (ph) ph.opt_out_capturing(); };
+    d.querySelector(".ok").onclick = function () { save(true); d.remove(); loadPixel(); if (ph) ph.opt_in_capturing(); };
     document.body.appendChild(d);
   }
 
   function init() {
+    loadPostHog();
     var s = document.createElement("style");
     s.textContent = css;
     document.head.appendChild(s);
@@ -99,6 +136,7 @@
       m.textContent = TXT[lang()].manage;
       m.onclick = function () {
         try { localStorage.removeItem(KEY); } catch (e) {}
+        if (ph) ph.opt_out_capturing(); // retire le cookie PostHog
         if (loaded) { location.reload(); return; } // décharge le Pixel
         banner();
       };
