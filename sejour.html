@@ -106,6 +106,20 @@ figcaption{font-size:.8rem;color:var(--green-soft);text-align:center;margin-top:
   #lock .hint{color:rgba(243,239,230,.5);font-size:.78rem;margin-top:14px}
   
 </style>
+<!-- PostHog (UE) : comptage anonyme des consultations, sans cookie, sans enregistrement de session ni capture des clics (page avec codes d'accès) -->
+<script type="module">
+  import posthog from 'https://cdn.jsdelivr.net/npm/posthog-js@1/+esm';
+  posthog.init('phc_qjX9hrtMEbareBEGq864UGteswWrGQCK693ZGatfcKKy', {
+    api_host: 'https://eu.i.posthog.com',
+    cookieless_mode: 'always',
+    person_profiles: 'never',
+    autocapture: false,
+    disable_session_recording: true,
+    disable_surveys: true,
+    capture_pageleave: true
+  });
+  posthog.register({ site: 'labecassiere.com – séjour voyageurs' });
+</script>
 </head>
 <body>
 
