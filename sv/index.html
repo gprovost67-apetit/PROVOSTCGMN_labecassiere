@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Mulish:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<script>(function(){var m=new Date().getMonth(),l=document.createElement("link");l.rel="preload";l.as="image";l.type="image/webp";l.setAttribute("fetchpriority","high");l.href=(m>=9||m<=3)?"/images/hiver-cheminee.webp":"/images/hero-piscine-2.webp";document.head.appendChild(l);})();</script>
+<script>(function(){var m=new Date().getMonth(),l=document.createElement("link");l.rel="preload";l.as="image";l.type="image/webp";l.setAttribute("fetchpriority","high");l.href=(m>=9||m<=3)?"/images/hiver-poele-fenetre.webp":"/images/hero-piscine-2.webp";document.head.appendChild(l);})();</script>
 <link rel="canonical" href="https://labecassiere.com/sv/">
 <link rel="alternate" hreflang="fr" href="https://labecassiere.com/">
 <link rel="alternate" hreflang="en" href="https://labecassiere.com/en/">
@@ -483,7 +483,7 @@ background:var(--bone);padding:18px 28px;gap:14px;box-shadow:var(--shadow)}
 @media(max-width:560px){.winter-grid{grid-auto-rows:170px;gap:10px}}
 
 /* === Corrections CRO déc. 2026 === */
-.hero.winter .photo{background-image:linear-gradient(180deg,rgba(20,30,22,.10) 0%,rgba(20,30,22,.30) 45%,rgba(20,30,22,.82) 100%),image-set(url('/images/hiver-cheminee.webp') type('image/webp') 1x,url('/images/hiver-cheminee.jpg') type('image/jpeg') 1x);background-position:center 58%}
+.hero.winter .photo{background-image:linear-gradient(180deg,rgba(20,30,22,.10) 0%,rgba(20,30,22,.30) 45%,rgba(20,30,22,.82) 100%),image-set(url('/images/hiver-poele-fenetre.webp') type('image/webp') 1x,url('/images/hiver-poele-fenetre.jpg') type('image/jpeg') 1x);background-position:center 62%}
 .hero-proof{color:var(--bone);font-size:.98rem;margin:-1rem 0 1.6rem;max-width:46ch;line-height:1.5}
 .hero-proof a{color:var(--brass-soft);font-weight:700;text-decoration:none;white-space:nowrap}
 .avis-top{padding-top:36px;padding-bottom:56px}
@@ -595,6 +595,9 @@ body{padding-bottom:80px}
 .getting-here .btn{margin-top:26px}
 @media(max-width:1000px){.gh-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.gh-grid{grid-template-columns:1fr}}
+/* 5 langues : garder le menu mobile dans l'écran */
+@media(max-width:480px){header .wrap{padding-left:16px;padding-right:16px}.nav{gap:8px}.nav-right{gap:10px}.brand{gap:7px}.brand .mark{width:26px;height:26px}.brand .name{font-size:1rem}.lang a{padding-left:5px;padding-right:5px}}
+@media(max-width:350px){.brand .mark{display:none}}
 </style>
 <script src="/consent.js" defer></script>
 </head>
