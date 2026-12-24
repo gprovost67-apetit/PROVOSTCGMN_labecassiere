@@ -1309,7 +1309,7 @@ if(dict[k]!==undefined) el.innerHTML=dict[k];
 });
 document.querySelectorAll(".lang a").forEach(b=>b.classList.toggle("active",b.dataset.lang===lang));
 }
-const LANG_PATH={fr:"/",en:"/en/",de:"/de/",sv:"/sv/"};
+const LANG_PATH={fr:"/",en:"/en/",de:"/de/",sv:"/sv/",da:"/da/"};
 let currentLang=document.documentElement.lang||"fr";
 if(!I18N[currentLang]) currentLang="fr";
 /* anciens liens ?lang=xx : redirection vers la page de la langue */

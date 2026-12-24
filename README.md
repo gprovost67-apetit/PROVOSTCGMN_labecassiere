@@ -2,7 +2,7 @@
 
 Site vitrine de **La Bécassière** — maison de famille normande avec piscine chauffée privée, à 10 minutes de Honfleur (Genneville, Calvados).
 
-Site one-page en 4 langues : français, anglais, allemand, suédois.
+Site one-page en 5 langues : français, anglais, allemand, suédois, danois.
 
 ## Structure
 
