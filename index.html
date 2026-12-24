@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Mulish:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<script>(function(){var m=new Date().getMonth(),l=document.createElement("link");l.rel="preload";l.as="image";l.type="image/webp";l.setAttribute("fetchpriority","high");l.href=(m>=9||m<=3)?"/images/hiver-poele-fenetre.webp":"/images/hero-piscine-2.webp";document.head.appendChild(l);})();</script>
+<script>(function(){var m=new Date().getMonth(),l=document.createElement("link");l.rel="preload";l.as="image";l.type="image/webp";l.setAttribute("fetchpriority","high");l.href=((m>=9||m<=3)&&!/utm_campaign=[^&]*mai-juin-sept/.test(location.search))?"/images/hiver-poele-fenetre.webp":"/images/hero-piscine-2.webp";document.head.appendChild(l);})();</script>
 <link rel="canonical" href="https://labecassiere.com/">
 <link rel="alternate" hreflang="fr" href="https://labecassiere.com/">
 <link rel="alternate" hreflang="en" href="https://labecassiere.com/en/">
@@ -43,7 +43,6 @@
   "https://labecassiere.com/images/chambre-bleue-1.jpg",
   "https://labecassiere.com/images/chambre-verte-1.jpg",
   "https://labecassiere.com/images/suite-rose-chambre.jpg",
-  "https://labecassiere.com/images/hiver-cheminee.jpg",
   "https://labecassiere.com/images/piscine-7.jpg"
  ],
  "brand": {
@@ -659,7 +658,7 @@ body{padding-bottom:80px}
 </div>
 <div class="scroll-cue"><span data-i18n="scroll">Défiler</span><span class="line"></span></div>
 </section>
-<script>(function(){var m=new Date().getMonth();if(m>=9||m<=3)document.getElementById("hero").classList.add("winter");})();</script>
+<script>(function(){var m=new Date().getMonth();if((m>=9||m<=3)&&!/utm_campaign=[^&]*mai-juin-sept/.test(location.search))document.getElementById("hero").classList.add("winter");})();</script>
 
 <!-- ============ LA MAISON ============ -->
 <section class="lead-section" id="maison">
