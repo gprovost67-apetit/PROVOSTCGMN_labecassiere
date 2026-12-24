@@ -39,7 +39,9 @@
 </url>
 <url><loc>https://labecassiere.com/mentions-legales.html</loc><lastmod>2026-12-16</lastmod><priority>0.2</priority>
 </url>
-<url><loc>https://labecassiere.com/golf-deauville.html</loc><lastmod>2026-12-16</lastmod><priority>0.7</priority>
+<url><loc>https://labecassiere.com/golf-deauville.html</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://labecassiere.com/golf-deauville.html"/>
+  <xhtml:link rel="alternate" hreflang="en" href="https://labecassiere.com/en/golf-near-deauville-honfleur.html"/>
 </url>
 <url><loc>https://labecassiere.com/week-end-famille-honfleur.html</loc><lastmod>2026-12-16</lastmod><priority>0.7</priority>
 </url>
@@ -68,5 +70,9 @@
   <xhtml:link rel="alternate" hreflang="x-default" href="https://labecassiere.com/en/d-day-beaches-normandy-guide.html"/>
 </url>
 <url><loc>https://labecassiere.com/da/ferie-i-normandiet-fra-danmark.html</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority>
+</url>
+<url><loc>https://labecassiere.com/en/golf-near-deauville-honfleur.html</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://labecassiere.com/golf-deauville.html"/>
+  <xhtml:link rel="alternate" hreflang="en" href="https://labecassiere.com/en/golf-near-deauville-honfleur.html"/>
 </url>
 </urlset>
