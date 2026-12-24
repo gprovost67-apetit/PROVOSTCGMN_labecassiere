@@ -20,6 +20,7 @@
 <link rel="alternate" hreflang="en" href="https://labecassiere.com/en/">
 <link rel="alternate" hreflang="de" href="https://labecassiere.com/de/">
 <link rel="alternate" hreflang="sv" href="https://labecassiere.com/sv/">
+<link rel="alternate" hreflang="da" href="https://labecassiere.com/da/">
 <link rel="alternate" hreflang="x-default" href="https://labecassiere.com/">
 <meta property="og:locale" content="de_DE">
 <script type="application/ld+json">
@@ -627,6 +628,7 @@ body{padding-bottom:80px}
 <a href="/en/" hreflang="en" lang="en" data-lang="en" title="English">EN</a>
 <a href="/de/" hreflang="de" lang="de" data-lang="de" title="Deutsch" class="active" aria-current="page">DE</a>
 <a href="/sv/" hreflang="sv" lang="sv" data-lang="sv" title="Svenska">SV</a>
+<a href="/da/" hreflang="da" lang="da" data-lang="da" title="Dansk">DA</a>
 </nav>
 <a href="#reserver" class="btn" data-i18n="nav_book">Buchen</a>
 <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
@@ -1299,7 +1301,7 @@ if(dict[k]!==undefined) el.innerHTML=dict[k];
 });
 document.querySelectorAll(".lang a").forEach(b=>b.classList.toggle("active",b.dataset.lang===lang));
 }
-const LANG_PATH={fr:"/",en:"/en/",de:"/de/",sv:"/sv/"};
+const LANG_PATH={fr:"/",en:"/en/",de:"/de/",sv:"/sv/",da:"/da/"};
 let currentLang=document.documentElement.lang||"fr";
 if(!I18N[currentLang]) currentLang="fr";
 /* anciens liens ?lang=xx : redirection vers la page de la langue */

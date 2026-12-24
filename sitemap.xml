@@ -5,24 +5,35 @@
   <xhtml:link rel="alternate" hreflang="en" href="https://labecassiere.com/en/"/>
   <xhtml:link rel="alternate" hreflang="de" href="https://labecassiere.com/de/"/>
   <xhtml:link rel="alternate" hreflang="sv" href="https://labecassiere.com/sv/"/>
+  <xhtml:link rel="alternate" hreflang="da" href="https://labecassiere.com/da/"/>
 </url>
 <url><loc>https://labecassiere.com/en/</loc><lastmod>2026-12-20</lastmod><priority>0.8</priority>
   <xhtml:link rel="alternate" hreflang="fr" href="https://labecassiere.com/"/>
   <xhtml:link rel="alternate" hreflang="en" href="https://labecassiere.com/en/"/>
   <xhtml:link rel="alternate" hreflang="de" href="https://labecassiere.com/de/"/>
   <xhtml:link rel="alternate" hreflang="sv" href="https://labecassiere.com/sv/"/>
+  <xhtml:link rel="alternate" hreflang="da" href="https://labecassiere.com/da/"/>
 </url>
 <url><loc>https://labecassiere.com/de/</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority>
   <xhtml:link rel="alternate" hreflang="fr" href="https://labecassiere.com/"/>
   <xhtml:link rel="alternate" hreflang="en" href="https://labecassiere.com/en/"/>
   <xhtml:link rel="alternate" hreflang="de" href="https://labecassiere.com/de/"/>
   <xhtml:link rel="alternate" hreflang="sv" href="https://labecassiere.com/sv/"/>
+  <xhtml:link rel="alternate" hreflang="da" href="https://labecassiere.com/da/"/>
 </url>
 <url><loc>https://labecassiere.com/sv/</loc><lastmod>2026-12-20</lastmod><priority>0.8</priority>
   <xhtml:link rel="alternate" hreflang="fr" href="https://labecassiere.com/"/>
   <xhtml:link rel="alternate" hreflang="en" href="https://labecassiere.com/en/"/>
   <xhtml:link rel="alternate" hreflang="de" href="https://labecassiere.com/de/"/>
   <xhtml:link rel="alternate" hreflang="sv" href="https://labecassiere.com/sv/"/>
+  <xhtml:link rel="alternate" hreflang="da" href="https://labecassiere.com/da/"/>
+</url>
+<url><loc>https://labecassiere.com/da/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://labecassiere.com/"/>
+  <xhtml:link rel="alternate" hreflang="en" href="https://labecassiere.com/en/"/>
+  <xhtml:link rel="alternate" hreflang="de" href="https://labecassiere.com/de/"/>
+  <xhtml:link rel="alternate" hreflang="sv" href="https://labecassiere.com/sv/"/>
+  <xhtml:link rel="alternate" hreflang="da" href="https://labecassiere.com/da/"/>
 </url>
 <url><loc>https://labecassiere.com/decouvrir-honfleur.html</loc><lastmod>2026-12-20</lastmod><priority>0.7</priority>
 </url>
@@ -55,5 +66,7 @@
   <xhtml:link rel="alternate" hreflang="sv" href="https://labecassiere.com/sv/landstigningen-i-normandie-guide.html"/>
   <xhtml:link rel="alternate" hreflang="da" href="https://labecassiere.com/da/d-dag-normandiet-guide.html"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://labecassiere.com/en/d-day-beaches-normandy-guide.html"/>
+</url>
+<url><loc>https://labecassiere.com/da/ferie-i-normandiet-fra-danmark.html</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority>
 </url>
 </urlset>
