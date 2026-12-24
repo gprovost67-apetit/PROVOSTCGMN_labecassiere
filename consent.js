@@ -22,7 +22,8 @@
     fr: { msg: "Nous mesurons l'audience du site pour l'améliorer et utilisons des cookies de mesure publicitaire (Meta) pour faire connaître La Bécassière. Vous pouvez les accepter ou les refuser.", ok: "Accepter", no: "Refuser", manage: "Gérer les cookies" },
     en: { msg: "We measure site traffic to improve it and use advertising measurement cookies (Meta) to promote La Bécassière. You can accept or decline them.", ok: "Accept", no: "Decline", manage: "Cookie settings" },
     de: { msg: "Wir messen die Nutzung der Website, um sie zu verbessern, und verwenden Werbe-Messcookies (Meta), um La Bécassière bekannt zu machen. Sie können sie akzeptieren oder ablehnen.", ok: "Akzeptieren", no: "Ablehnen", manage: "Cookie-Einstellungen" },
-    sv: { msg: "Vi mäter trafiken på webbplatsen för att förbättra den och använder cookies för annonsmätning (Meta) för att marknadsföra La Bécassière. Du kan godkänna eller avböja dem.", ok: "Godkänn", no: "Avböj", manage: "Cookie-inställningar" }
+    sv: { msg: "Vi mäter trafiken på webbplatsen för att förbättra den och använder cookies för annonsmätning (Meta) för att marknadsföra La Bécassière. Du kan godkänna eller avböja dem.", ok: "Godkänn", no: "Avböj", manage: "Cookie-inställningar" },
+    da: { msg: "Vi måler trafikken på webstedet for at forbedre det og bruger cookies til annoncemåling (Meta) for at gøre La Bécassière kendt. Du kan acceptere eller afvise dem.", ok: "Acceptér", no: "Afvis", manage: "Cookieindstillinger" }
   };
 
   function lang() {
